@@ -1,0 +1,17 @@
+on:
+  pull_request:
+    branches: [legs/c4323-fork-base]
+jobs:
+  narrowed:
+    runs-on: small
+    timeout-minutes: 5
+    paths: ['src/**']
+    steps:
+      - name: say where it ran
+        run: echo "c4323 narrowed fork=$LATCHKEY_CI_FORK run=$LATCHKEY_CI_RUN_ID sha=$LATCHKEY_CI_SHA"
+  plain:
+    runs-on: small
+    timeout-minutes: 5
+    steps:
+      - name: say where it ran
+        run: echo "c4323 plain fork=$LATCHKEY_CI_FORK run=$LATCHKEY_CI_RUN_ID sha=$LATCHKEY_CI_SHA"
